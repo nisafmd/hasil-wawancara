@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Cek Hasil Wawancara</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .box {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      width: 350px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 15px 0;
+    }
+    button {
+      padding: 10px 20px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    .result {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>Cek Hasil Wawancara</h2>
+  <input type="text" id="nama" placeholder="Masukkan Nama Lengkap">
+  <button onclick="cekHasil()">Cek Hasil</button>
+  <div class="result" id="hasil"></div>
+</div>
+
+<script>
+  const dataPeserta = {
+    "tafaddal": "PSDM",
+    "zahratul aini": "KESENIAN",
+    "natasya wulandari": "KEAGRO",
+    "aulia nazifah": "PEMOL",
+    "nabila rhaitha": "PERPU",
+    "citra rezkina": "KEAGRO",
+    "nora octavia": "SOSKEMA",
+    "ahmad fauzan": "ADVOKESMA",
+    "hendra winata": "PEMOL",
+    "sisi naila apriani": "EKRAF",
+    "m. angga syahputra": "KESENIAN",
+    "syauqi athillah": "PENDIDIKAN",
+    "tiara putri ramadhani": "SOSKEMA",
+    "aldian ashari": "ADVOKESMA",
+    "mawaddah warohmah": "ADVOKESMA",
+    "marsya rizqina jaser": "EKRAF",
+    "aditya pratama": "SOSKEMA",
+    "rori arya setya": "PEMOL",
+    "lidya juniati": "KESENIAN",
+    "muhammad idris": "PSDM",
+    "muhammad ali": "PENDIDIKAN",
+    "muhammad zahri": "EKRAF",
+    "erdi saputra": "INFOKOM",
+    "mahera salsabila": "INFOKOM",
+    "suci fitriani": "ADVOKESMA",
+    "yesi rahma aliya": "PERPU"
+  };
+
+  function cekHasil() {
+    const inputNama = document.getElementById("nama").value.trim().toLowerCase();
+    const hasil = document.getElementById("hasil");
+
+    if (dataPeserta[inputNama]) {
+      hasil.innerHTML = `
+        <p><b>Nama:</b> ${inputNama.toUpperCase()}</p>
+        <p><b>Ditetapkan pada Bidang:</b> ${dataPeserta[inputNama]}</p>
+      `;
+      hasil.style.color = "green";
+    } else {
+      hasil.innerHTML = "Nama tidak terdaftar sebagai calon pengurus.";
+      hasil.style.color = "red";
+    }
+  }
+</script>
