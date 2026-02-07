@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Cek Hasil Wawancara</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .box {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      width: 350px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 15px 0;
+    }
+    button {
+      padding: 10px 20px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    .result {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>Cek Hasil Wawancara</h2>
+  <input type="text" id="nama" placeholder="Masukkan Nama Lengkap">
+  <button onclick="cekHasil()">Cek Hasil</button>
+  <div class="result" id="hasil"></div>
+</div>
+
+<script>
+  const dataPeserta = {
+    "Tafaddal": "DAPARTEMAN PSDM",
+    "Zahratul Aini": "DAPARTEMAN KESENIAN",
+  };
+
+  function cekHasil() {
+    const nama = document.getElementById("nama").value.trim();
+    const hasil = document.getElementById("hasil");
+
+    if (dataPeserta[nama]) {
+      hasil.innerHTML = `Saudara/i <b>${nama}</b> dinyatakan <b>${dataPeserta[nama]}</b>.`;
+      hasil.style.color = dataPeserta[nama] === "LULUS" ? "green" : "red";
+    } else {
+      hasil.innerHTML = "Nama tidak ditemukan.";
+      hasil.style.color = "orange";
+    }
+  }
+</script>
+
+</body>
+</html>
